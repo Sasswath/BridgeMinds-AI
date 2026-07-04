@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "setu-sync-mcp": {
+      "command": "node",
+      "args": [
+        "c:/Users/Admin/Desktop/BridgeMinds AI/mcp-server/index.js"
+      ],
+      "env": {}
+    }
+  }
+}
