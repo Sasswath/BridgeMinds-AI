@@ -10,13 +10,13 @@ The following flow diagram illustrates the relationship between the Student Canv
 
 ```mermaid
 graph TD
-    subgraph Student Canvas (Frontend Client)
-        Tutor[Socratic AI Tutor]
-        Resume[ATS Resume Builder]
-        Mock[Mock Interview Recruiter Sandbox]
-        Jobs[Offline Job Board]
-        Score[Placement Readiness Score: 0-100%]
-        Queue[(Local Sync Queue)]
+    subgraph StudentCanvas["Student Canvas (Frontend Client)"]
+        Tutor["Socratic AI Tutor"]
+        Resume["ATS Resume Builder"]
+        Mock["Mock Interview Recruiter Sandbox"]
+        Jobs["Offline Job Board"]
+        Score["Placement Readiness Score (0-100%)"]
+        Queue[("Local Sync Queue")]
         
         Tutor --> Queue
         Resume --> Score
@@ -24,28 +24,28 @@ graph TD
         Jobs --> Queue
     end
     
-    subgraph Connectivity Control
-        Online[Online: Direct Sync]
-        LowBW[Low-BW: 90% Payload Compaction]
-        Offline[Offline: Local Queue Cache]
+    subgraph ConnectivityControl["Connectivity Control"]
+        Online["Online: Direct Sync"]
+        LowBW["Low-BW: 90% Payload Compaction"]
+        Offline["Offline: Local Queue Cache"]
     end
     
-    Queue --> Connectivity{Network Status?}
+    Queue --> Connectivity{"Network Status?"}
     Connectivity -->|Offline| Queue
-    Connectivity -->|Online / Low-BW| MCPClient[SetuSync JSON-RPC Client]
+    Connectivity -->|Online / Low-BW| MCPClient["SetuSync JSON-RPC Client"]
     
-    subgraph Educator & Mentor Portal
-        Analytics[Classroom Analytics Grid]
-        QueueAdmin[Sync Queue Administrator]
-        Dispatcher[Curriculum Dispatcher]
+    subgraph EducatorMentorPortal["Educator & Mentor Portal"]
+        Analytics["Classroom Analytics Grid"]
+        QueueAdmin["Sync Queue Administrator"]
+        Dispatcher["Curriculum Dispatcher"]
     end
     
-    MCPClient -->|stdio transport / JSON-RPC 2.0| MCPServer[Node.js MCP Server backend]
+    MCPClient -->|stdio transport / JSON-RPC 2.0| MCPServer["Node.js MCP Server backend"]
     QueueAdmin -->|Force Resolve Action| Queue
-    Dispatcher -->|Broadcast Syllabus| Catalog[Student Course Catalog]
+    Dispatcher -->|Broadcast Syllabus| Catalog["Student Course Catalog"]
     
-    subgraph Backend System
-        MCPServer --> DB[(mock_db.json)]
+    subgraph BackendSystem["Backend System"]
+        MCPServer --> DB[("mock_db.json")]
     end
 ```
 
